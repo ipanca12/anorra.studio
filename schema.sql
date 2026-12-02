@@ -27,7 +27,7 @@ create table if not exists public.products (
   image_settings jsonb not null default '{}'::jsonb,                  -- tampilan tiap foto (fit/pos), kunci = URL foto
   category     text,                                 -- Atasan / Bawahan / Outerwear / Aksesoris
   tag          text check (tag in ('NEW','BEST')),   -- badge di kartu produk (opsional)
-  sizes_stock  jsonb not null default '{"S":0,"M":0,"L":0,"XL":0}'::jsonb,
+  sizes_stock  jsonb not null default '{"M":0,"L":0,"XL":0}'::jsonb,
   is_active    boolean not null default true,
   sold_offset  int4 not null default 0 check (sold_offset >= 0),  -- penjualan nyata di luar website
   show_sold    boolean not null default true,                      -- tampilkan jumlah terjual ke pembeli

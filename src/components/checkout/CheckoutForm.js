@@ -13,7 +13,7 @@ import OrderSummary from "@/components/checkout/OrderSummary";
 
 const WA_PATTERN = /^(\+?62|0)8\d{7,12}$/;
 
-export default function CheckoutForm() {
+export default function CheckoutForm({ compact = false }) {
   const router = useRouter();
   const { items, ready, subtotal, totalWeight, clear } = useCart();
 
@@ -30,6 +30,18 @@ export default function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState("");
+
+  // Nama & WhatsApp dari checkout di game (/game), dipakai sekali lalu dihapus
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("checkout:prefill");
+      if (!raw) return;
+      sessionStorage.removeItem("checkout:prefill");
+      const p = JSON.parse(raw);
+      if (typeof p.name === "string") setName(p.name.slice(0, 100));
+      if (typeof p.whatsapp === "string") setWhatsapp(p.whatsapp.slice(0, 20));
+    } catch {}
+  }, []);
 
   // Hitung ongkir tiap kali tujuan atau berat berubah
   useEffect(() => {
@@ -127,7 +139,7 @@ export default function CheckoutForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
+    <form onSubmit={handleSubmit} noValidate className={compact ? "grid grid-cols-1 gap-8" : "grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]"}>
       <div className="space-y-10">
         <section>
           <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.12em]">1. Data Penerima</h2>

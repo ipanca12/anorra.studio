@@ -23,7 +23,7 @@ export const SHOW_HOME_TITLE = false;
 // Label miring di pojok judul beranda. Kosongkan ("") untuk menyembunyikan.
 export const NEW_DROP_LABEL = "NEW DROP";
 
-export const SIZES = ["S", "M", "L", "XL"];
+export const SIZES = ["M", "L", "XL"];
 
 // Pilihan kategori di form produk admin & filter katalog
 export const CATEGORIES = ["Atasan", "Bawahan", "Outerwear", "Aksesoris"];
